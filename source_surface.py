@@ -9,6 +9,7 @@ sys.dont_write_bytecode = True  # decman runs as root: no root-owned __pycache__
 import decman
 from decman.extras.users import UserManager
 
+import unattended
 from base import Base
 from session import Session
 from surface import Surface
@@ -18,6 +19,9 @@ USER = "joris"
 # Build AUR packages as the user, so signed sources are checked against their keyring
 decman.aur.makepkg_user = USER
 os.environ["GNUPGHOME"] = f"/home/{USER}/.gnupg"
+
+# No questions: pacman --noconfirm, no PKGBUILD review (updates run from the ⚙ menu)
+unattended.apply()
 
 users = UserManager()
 users.add_user_to_group(USER, "realtime")  # realtime-privileges (Base): low-latency audio

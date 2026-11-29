@@ -65,6 +65,10 @@ class Session(decman.Module):
             f"{home}/bin/online.sh": "bin/online.sh",
         }
         files = {t: decman.File(source_file=f"files/session/{s}") for t, s in system.items()}
+        # sudo ignores sudoers.d files without these permissions
+        files["/etc/sudoers.d/10-decman"] = decman.File(
+            source_file="files/session/sudoers-decman", permissions=0o440
+        )
         files |= {
             t: decman.File(source_file=f"files/session/{s}", owner=self.user)
             for t, s in user.items()

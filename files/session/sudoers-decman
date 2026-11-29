@@ -1,0 +1,4 @@
+# Update from the ⚙ menu without a password (sysupdate.sh runs `sudo decman`).
+# Note: decman runs this repo's Python as root, so this amounts to passwordless
+# root for %user%. Fine for a single-purpose DJ machine.
+%user% ALL=(root) NOPASSWD: /usr/bin/decman
