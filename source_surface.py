@@ -7,6 +7,7 @@ import sys
 sys.dont_write_bytecode = True  # decman runs as root: no root-owned __pycache__/
 
 import decman
+from decman.extras.users import UserManager
 
 from base import Base
 from session import Session
@@ -18,4 +19,7 @@ USER = "joris"
 decman.aur.makepkg_user = USER
 os.environ["GNUPGHOME"] = f"/home/{USER}/.gnupg"
 
-decman.modules += [Base(), Surface(), Session(user=USER, scale=2)]
+users = UserManager()
+users.add_user_to_group(USER, "realtime")  # realtime-privileges (Base): low-latency audio
+
+decman.modules += [Base(), Surface(), Session(user=USER, scale=2), users]

@@ -1,5 +1,5 @@
 import decman
-from decman.plugins import aur, pacman
+from decman.plugins import aur, pacman, systemd
 
 # AUR packages are built in a chroot that needs several GB; /tmp is RAM
 decman.aur.build_dir = "/var/tmp/decman/build"
@@ -28,6 +28,9 @@ class Base(decman.Module):
             "linux-firmware",
             "sudo",
             "zram-generator",
+            # Performance
+            "cpupower",
+            "realtime-privileges",  # `realtime` group (user added in the source file)
             # Tools
             "fastfetch",
             "nano",
@@ -36,3 +39,17 @@ class Base(decman.Module):
     @aur.packages
     def aur_packages(self) -> set[str]:
         return {"decman"}
+
+    @systemd.units
+    def units(self) -> set[str]:
+        return {
+            "cpupower.service",
+            "systemd-timesyncd.service",  # enabled by archinstall (NTP)
+        }
+
+    def files(self) -> dict[str, decman.File]:
+        return {
+            "/etc/systemd/system/cpupower.service.d/governor.conf": decman.File(
+                source_file="files/base/cpupower.conf"
+            ),
+        }

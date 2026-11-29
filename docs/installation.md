@@ -1,6 +1,6 @@
 # Installation
 
-Fresh install of the DJ setup on a suface tablet. archinstall sets up a
+Fresh install of the DJ setup on a surface tablet. archinstall sets up a
 minimal Arch with the stock `linux` kernel; the bootstrap then applies this repo
 with decman (`linux-surface`, UKI, all apps and config).
 
