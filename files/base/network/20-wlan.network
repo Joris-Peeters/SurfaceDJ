@@ -1,0 +1,17 @@
+# Wi-Fi: iwd connects, systemd-networkd does DHCP.
+# Replaces archinstall's copy of the Arch ISO config.
+[Match]
+Type=wlan
+
+[Link]
+# Off most of the time: don't make network-online.target wait for it
+RequiredForOnline=no
+
+[Network]
+DHCP=yes
+
+[DHCPv4]
+RouteMetric=600
+
+[IPv6AcceptRA]
+RouteMetric=600

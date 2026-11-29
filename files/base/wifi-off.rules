@@ -1,0 +1,4 @@
+# Wi-Fi is soft-blocked whenever the adapter appears, so it's always off after boot.
+# ~/bin/online.sh turns it on for an update or sync without Ethernet.
+# systemd.restore_state=0 (kernel cmdline) keeps systemd-rfkill from undoing this.
+ACTION=="add", SUBSYSTEM=="rfkill", ATTR{type}=="wlan", ATTR{soft}="1"

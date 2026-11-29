@@ -1,1 +1,1 @@
-root=UUID=%root_uuid% rootflags=subvol=@ rw zswap.enabled=0 preempt=full usbcore.autosuspend=-1 fbcon=font:TER16x32
+root=UUID=%root_uuid% rootflags=subvol=@ rw zswap.enabled=0 preempt=full usbcore.autosuspend=-1 fbcon=font:TER16x32 systemd.restore_state=0

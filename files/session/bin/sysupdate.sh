@@ -1,10 +1,16 @@
 #!/usr/bin/env bash
 # ⚙ → Update: pull the config repo, then apply it and upgrade all packages (decman)
 cd "%repo%" || exit 1
+source "$HOME/bin/online.sh"
+
+if ! go_online; then
+    read -rp "No network. Press Enter to close."
+    exit 1
+fi
 
 echo "Checking for config changes..."
 if ! git fetch; then
-    read -rp "Could not reach GitHub (no network?). Press Enter to close."
+    read -rp "Could not reach GitHub. Press Enter to close."
     exit 1
 fi
 changes=$(git log --oneline 'HEAD..@{u}')

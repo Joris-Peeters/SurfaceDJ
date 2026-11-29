@@ -32,6 +32,7 @@ class Session(decman.Module):
             "polkit",  # reboot/shut down as a normal user
             "ttf-dejavu",
             "otf-font-awesome",  # waybar icons
+            "udiskie",  # automounts USB sticks (started from labwc/autostart)
             "jack2",  # waybar needs a `jack` provider; pipewire-jack would bring PipeWire
         }
 
@@ -61,6 +62,7 @@ class Session(decman.Module):
         scripts = {
             f"{home}/bin/sysupdate.sh": "bin/sysupdate.sh",
             f"{home}/bin/sync.sh": "bin/sync.sh",
+            f"{home}/bin/online.sh": "bin/online.sh",
         }
         files = {t: decman.File(source_file=f"files/session/{s}") for t, s in system.items()}
         files |= {

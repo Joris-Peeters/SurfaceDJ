@@ -31,6 +31,14 @@ class Base(decman.Module):
             # Performance
             "cpupower",
             "realtime-privileges",  # `realtime` group (user added in the source file)
+            # Network: networkd does DHCP (Ethernet and Wi-Fi), iwd connects to Wi-Fi
+            "iwd",
+            "bluez",
+            "bluez-utils",  # bluetoothctl, to pair the SMC-PAD
+            # Storage: guest USB sticks (mounted by udiskie, see Session)
+            "udisks2",
+            "exfatprogs",
+            "dosfstools",
             # Tools
             "fastfetch",
             "nano",
@@ -38,18 +46,27 @@ class Base(decman.Module):
 
     @aur.packages
     def aur_packages(self) -> set[str]:
-        return {"decman"}
+        return {
+            "decman",
+            "hfsprogs",  # Mac-formatted USB sticks
+        }
 
     @systemd.units
     def units(self) -> set[str]:
         return {
             "cpupower.service",
             "systemd-timesyncd.service",  # enabled by archinstall (NTP)
+            "systemd-networkd.service",  # enabled by archinstall (ISO network config)
+            "systemd-resolved.service",  # same; archinstall also links /etc/resolv.conf
+            "iwd.service",
+            "bluetooth.service",
         }
 
     def files(self) -> dict[str, decman.File]:
-        return {
-            "/etc/systemd/system/cpupower.service.d/governor.conf": decman.File(
-                source_file="files/base/cpupower.conf"
-            ),
+        files = {
+            "/etc/systemd/system/cpupower.service.d/governor.conf": "cpupower.conf",
+            "/etc/systemd/network/20-ethernet.network": "network/20-ethernet.network",
+            "/etc/systemd/network/20-wlan.network": "network/20-wlan.network",
+            "/etc/udev/rules.d/80-wifi-off.rules": "wifi-off.rules",
         }
+        return {t: decman.File(source_file=f"files/base/{s}") for t, s in files.items()}
