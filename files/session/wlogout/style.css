@@ -1,25 +1,42 @@
 * {
     background-image: none;
     box-shadow: none;
+    outline-style: none;
 }
 
 window {
     background-color: rgba(20, 20, 20, 0.9);
 }
 
+/* Same min size for every button, so the label length doesn't change it */
 button {
+    min-width: 240px;
+    min-height: 220px;
     margin: 12px;
     border: 2px solid #444;
-    border-radius: 12px;
+    border-radius: 16px;
     background-color: #2a2a2a;
+    background-repeat: no-repeat;
+    background-position: center 40%;
+    background-size: 35%;
     color: #e0e0e0;
     font-family: "DejaVu Sans";
-    font-size: 32px;
+    font-size: 20px;
 }
 
+/* Touch: no highlight for the initially focused button, only while pressed */
 button:focus,
-button:active,
 button:hover {
-    background-color: #3a3a3a;
-    outline-style: none;
+    background-color: #2a2a2a;
 }
+
+button:active {
+    background-color: #444;
+}
+
+#files { background-image: url("icons/files.svg"); }
+#sync { background-image: url("icons/sync.svg"); }
+#update { background-image: url("icons/update.svg"); }
+#terminal { background-image: url("icons/terminal.svg"); }
+#reboot { background-image: url("icons/reboot.svg"); }
+#shutdown { background-image: url("icons/shutdown.svg"); }

@@ -27,7 +27,7 @@
     "custom/menu": {
         "format": "",
         "tooltip": false,
-        "on-click": "wlogout -b 3"
+        "on-click": "wlogout -b 3 -L 180 -R 180 -T 120 -B 120"
     },
     "custom/close": {
         "format": "",

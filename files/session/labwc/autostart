@@ -4,4 +4,4 @@ wlr-randr | awk '/^[^ ]/ {print $1}' | while read -r output; do
 done
 
 waybar &
-wvkbd-mobintl --hidden &
+wvkbd-mobintl --hidden -L 300 &  # -L: height in landscape

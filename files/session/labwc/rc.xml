@@ -7,4 +7,14 @@
       <action name="Maximize"/>
     </windowRule>
   </windowRules>
+
+  <!-- Keep the default bindings, but no menu when tapping the desktop -->
+  <mouse>
+    <default/>
+    <context name="Root">
+      <mousebind button="Left" action="Press"><action name="None"/></mousebind>
+      <mousebind button="Right" action="Press"><action name="None"/></mousebind>
+      <mousebind button="Middle" action="Press"><action name="None"/></mousebind>
+    </context>
+  </mouse>
 </labwc_config>

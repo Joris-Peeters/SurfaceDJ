@@ -1,3 +1,4 @@
+import os
 import subprocess
 
 import decman
@@ -7,8 +8,12 @@ from decman.plugins import aur, pacman
 WLOGOUT_KEY = "F4FDB18A9937358364B276E9E25D679AF73C6D2F"
 
 
+WLOGOUT_ICONS = ["files", "sync", "update", "terminal", "reboot", "shutdown"]
+
+
 class Session(decman.Module):
-    """Touch session: tty1 autologin → labwc with waybar, wlogout, foot and wvkbd."""
+    """Touch session: tty1 autologin → labwc with waybar, the ⚙ menu (wlogout) and
+    what it opens (thunar, foot, ~/bin scripts), and wvkbd."""
 
     def __init__(self, user: str, scale: float):
         super().__init__("session")
@@ -21,6 +26,7 @@ class Session(decman.Module):
             "labwc",
             "waybar",
             "foot",
+            "thunar",
             "wlr-randr",  # output scaling
             "polkit",  # reboot/shut down as a normal user
             "ttf-dejavu",
@@ -47,15 +53,31 @@ class Session(decman.Module):
             f"{home}/.config/wlogout/layout": "wlogout/layout",
             f"{home}/.config/wlogout/style.css": "wlogout/style.css",
         }
+        user |= {
+            f"{home}/.config/wlogout/icons/{i}.svg": f"wlogout/icons/{i}.svg"
+            for i in WLOGOUT_ICONS
+        }
+        scripts = {
+            f"{home}/bin/sysupdate.sh": "bin/sysupdate.sh",
+            f"{home}/bin/sync.sh": "bin/sync.sh",
+        }
         files = {t: decman.File(source_file=f"files/session/{s}") for t, s in system.items()}
         files |= {
             t: decman.File(source_file=f"files/session/{s}", owner=self.user)
             for t, s in user.items()
         }
+        files |= {
+            t: decman.File(source_file=f"files/session/{s}", owner=self.user, permissions=0o755)
+            for t, s in scripts.items()
+        }
         return files
 
     def file_variables(self) -> dict[str, str]:
-        return {"%user%": self.user, "%scale%": str(self.scale)}
+        return {
+            "%user%": self.user,
+            "%scale%": str(self.scale),
+            "%repo%": os.getcwd(),  # decman runs from the repo (the source's folder)
+        }
 
     def before_update(self, store):
         # Import the key into the user's keyring (AUR builds run as the user)

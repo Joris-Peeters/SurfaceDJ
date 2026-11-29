@@ -1,4 +1,22 @@
 {
+    "label": "files",
+    "action": "thunar",
+    "text": "Files",
+    "keybind": "f"
+}
+{
+    "label": "sync",
+    "action": "foot -e ~/bin/sync.sh",
+    "text": "Sync music",
+    "keybind": "m"
+}
+{
+    "label": "update",
+    "action": "foot -e ~/bin/sysupdate.sh",
+    "text": "Update",
+    "keybind": "u"
+}
+{
     "label": "terminal",
     "action": "foot",
     "text": "Terminal",
