@@ -1,0 +1,7 @@
+# Scale every output
+wlr-randr | awk '/^[^ ]/ {print $1}' | while read -r output; do
+    wlr-randr --output "$output" --scale %scale%
+done
+
+waybar &
+wvkbd-mobintl --hidden &

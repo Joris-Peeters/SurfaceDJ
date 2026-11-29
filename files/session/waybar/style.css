@@ -1,0 +1,33 @@
+* {
+    font-family: "DejaVu Sans", "Font Awesome 7 Free";
+    font-size: 18px;
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar {
+    background: #1e1e1e;
+    color: #e0e0e0;
+}
+
+/* Large touch targets */
+#custom-keyboard,
+#network,
+#battery,
+#custom-menu,
+#custom-close {
+    padding: 0 18px;
+}
+
+#custom-menu {
+    margin-left: 12px;
+    border-left: 1px solid #444;
+}
+
+#battery.warning:not(.charging) {
+    color: #e5a50a;
+}
+
+#battery.critical:not(.charging) {
+    color: #e01b24;
+}

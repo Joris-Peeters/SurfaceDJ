@@ -1,0 +1,6 @@
+[[ -f ~/.bashrc ]] && . ~/.bashrc
+
+# tty1 (autologin) starts the session; other ttys stay normal logins for recovery
+if [[ -z $WAYLAND_DISPLAY && $(tty) == /dev/tty1 ]]; then
+    exec labwc
+fi

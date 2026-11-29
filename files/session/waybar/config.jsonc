@@ -1,0 +1,37 @@
+// Icons are Font Awesome code points
+{
+    "layer": "top",
+    "position": "top",
+    "height": 44,
+    "modules-left": ["custom/keyboard"],
+    "modules-right": ["network", "battery", "custom/menu", "custom/close"],
+
+    "custom/keyboard": {
+        "format": "",
+        "tooltip": false,
+        "on-click": "pkill -RTMIN wvkbd-mobintl"
+    },
+    "network": {
+        "format-wifi": " {essid}",
+        "format-ethernet": "",
+        "format-disconnected": " off",
+        "tooltip": false
+    },
+    "battery": {
+        "format": "{icon} {capacity}%",
+        "format-charging": " {capacity}%",
+        "format-plugged": " {capacity}%",
+        "format-icons": ["", "", "", "", ""],
+        "tooltip": false
+    },
+    "custom/menu": {
+        "format": "",
+        "tooltip": false,
+        "on-click": "wlogout -b 3"
+    },
+    "custom/close": {
+        "format": "",
+        "tooltip": false,
+        "on-click": "wlrctl toplevel close state:focused"
+    }
+}

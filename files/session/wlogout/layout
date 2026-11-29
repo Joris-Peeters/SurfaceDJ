@@ -1,0 +1,18 @@
+{
+    "label": "terminal",
+    "action": "foot",
+    "text": "Terminal",
+    "keybind": "t"
+}
+{
+    "label": "reboot",
+    "action": "systemctl reboot",
+    "text": "Reboot",
+    "keybind": "r"
+}
+{
+    "label": "shutdown",
+    "action": "systemctl poweroff",
+    "text": "Shut down",
+    "keybind": "s"
+}
