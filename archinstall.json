@@ -1,0 +1,48 @@
+{
+    "archinstall_language": "English",
+    "bootloader_config": {
+        "bootloader": "Efistub",
+        "removable": false,
+        "uki": true
+    },
+    "firmware_optdeps": [
+        "linux-firmware-marvell"
+    ],
+    "hostname": "SurfaceDJ",
+    "kernels": [
+        "linux"
+    ],
+    "locale_config": {
+        "console_font": "default8x16",
+        "kb_layout": "us",
+        "sys_enc": "UTF-8",
+        "sys_lang": "en_US.UTF-8"
+    },
+    "network_config": {
+        "type": "iso"
+    },
+    "ntp": true,
+    "packages": [
+        "base-devel",
+        "git"
+    ],
+    "pacman_config": {
+        "color": true,
+        "parallel_downloads": 5
+    },
+    "profile_config": {
+        "gfx_driver": null,
+        "greeter": null,
+        "profile": {
+            "custom_settings": {},
+            "details": [],
+            "main": "Minimal"
+        }
+    },
+    "swap": {
+        "algorithm": "zstd",
+        "enabled": true
+    },
+    "timezone": "Europe/Brussels",
+    "version": "4.5"
+}
