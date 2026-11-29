@@ -87,13 +87,12 @@ The Surface now boots straight into the DJ session.
 
 ## 6. One-time manual steps
 
-Not stored in git:
+Not stored in git (how-tos in [maintenance.md](maintenance.md)):
 
-- **Wi‑Fi:** it's off at boot, so turn it on first: `rfkill unblock wlan`, then
-  `iwctl station wlan0 connect "<SSID>"` (credentials stay in `/var/lib/iwd`),
-  then `rfkill block wlan`. Update and sync turn it on by themselves when
-  there's no Ethernet
-- **SMC-PAD:** `bluetoothctl` → `pair`, `trust`, `connect` (reconnects automatically afterwards)
+- **Wi‑Fi:** add your network ([Wi‑Fi](maintenance.md#wi-fi)); it's off at
+  boot and only turned on for update and sync without Ethernet
+- **SMC-PAD:** pair and trust it ([Bluetooth](maintenance.md#bluetooth));
+  it reconnects automatically afterwards
 - **Music:** first music + database sync (⚙ → *Sync music*)
 - **Mixxx:** *Preferences → Sound Hardware*: ALSA, DDJ-SX for master and headphones
 - **QLC+:** copy the workspaces to `~/qlc/`

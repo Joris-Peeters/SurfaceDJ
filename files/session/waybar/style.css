@@ -1,5 +1,5 @@
 * {
-    font-family: "DejaVu Sans", "Font Awesome 7 Free";
+    font-family: "DejaVu Sans", "Font Awesome 7 Free", "Font Awesome 7 Brands";
     font-size: 18px;
     border: none;
     border-radius: 0;
@@ -13,6 +13,7 @@ window#waybar {
 /* Large touch targets */
 #custom-keyboard,
 #network,
+#bluetooth,
 #battery,
 #custom-menu,
 #custom-close {

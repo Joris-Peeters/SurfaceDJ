@@ -1,10 +1,10 @@
-// Icons are Font Awesome code points
+// Icons are Font Awesome code points (Bluetooth is in the Brands font)
 {
     "layer": "top",
     "position": "top",
     "height": 44,
     "modules-left": ["custom/keyboard"],
-    "modules-right": ["network", "battery", "custom/menu", "custom/close"],
+    "modules-right": ["network", "bluetooth", "battery", "custom/menu", "custom/close"],
 
     "custom/keyboard": {
         "format": "",
@@ -15,6 +15,16 @@
         "format-wifi": " {essid}",
         "format-ethernet": "",
         "format-disconnected": " off",
+        "tooltip": false
+    },
+    // Battery of the connected device (SMC-PAD) if it reports one
+    "bluetooth": {
+        "format": "",
+        "format-off": " off",
+        "format-disabled": " off",
+        "format-connected": " {device_alias}",
+        "format-connected-battery": " {device_alias} {device_battery_percentage}%",
+        "format-no-controller": "",
         "tooltip": false
     },
     "battery": {

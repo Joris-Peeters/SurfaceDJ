@@ -8,6 +8,14 @@
     </windowRule>
   </windowRules>
 
+  <!-- Type Cover touchpad: natural scrolling, right-click = click with two fingers -->
+  <libinput>
+    <device category="touchpad">
+      <naturalScroll>yes</naturalScroll>
+      <clickMethod>clickfinger</clickMethod>
+    </device>
+  </libinput>
+
   <!-- Keep the default bindings, but no menu when tapping the desktop -->
   <mouse>
     <default/>
