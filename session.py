@@ -1,5 +1,10 @@
+import subprocess
+
 import decman
 from decman.plugins import aur, pacman
+
+# Key that signs wlogout releases (files/session/wlogout.asc), checked by makepkg
+WLOGOUT_KEY = "F4FDB18A9937358364B276E9E25D679AF73C6D2F"
 
 
 class Session(decman.Module):
@@ -20,6 +25,7 @@ class Session(decman.Module):
             "polkit",  # reboot/shut down as a normal user
             "ttf-dejavu",
             "otf-font-awesome",  # waybar icons
+            "jack2",  # waybar needs a `jack` provider; pipewire-jack would bring PipeWire
         }
 
     @aur.packages
@@ -50,3 +56,13 @@ class Session(decman.Module):
 
     def file_variables(self) -> dict[str, str]:
         return {"%user%": self.user, "%scale%": str(self.scale)}
+
+    def before_update(self, store):
+        # Import the key into the user's keyring (AUR builds run as the user)
+        as_user = ["runuser", "-u", self.user, "--"]
+        gnupg = f"/home/{self.user}/.gnupg"
+        subprocess.run(as_user + ["mkdir", "-p", "-m", "700", gnupg], check=True)
+        gpg = as_user + ["gpg", "--homedir", gnupg]
+        has_key = subprocess.run(gpg + ["--list-keys", WLOGOUT_KEY], capture_output=True)
+        if has_key.returncode != 0:
+            decman.prg(gpg + ["--import", "files/session/wlogout.asc"])
