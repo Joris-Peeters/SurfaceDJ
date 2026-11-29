@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Waybar Mixxx button when Mixxx isn't running: start it once. The lock is held while
+# Mixxx runs, so a second tap during startup does nothing and sync.sh refuses to run.
+exec flock -n "$XDG_RUNTIME_DIR/mixxx.lock" mixxx

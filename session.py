@@ -8,12 +8,12 @@ from decman.plugins import aur, pacman
 WLOGOUT_KEY = "F4FDB18A9937358364B276E9E25D679AF73C6D2F"
 
 
-WLOGOUT_ICONS = ["files", "sync", "update", "terminal", "reboot", "shutdown"]
+WLOGOUT_ICONS = ["files", "sync", "update", "terminal", "reboot", "shutdown", "workspace"]
 
 
 class Session(decman.Module):
-    """Touch session: tty1 autologin → labwc with waybar, the ⚙ menu (wlogout) and
-    what it opens (thunar, foot, ~/bin scripts), and wvkbd."""
+    """Touch session: tty1 autologin → labwc with waybar, the apps it starts (Mixxx,
+    QLC+), the ⚙ menu (wlogout) and what it opens (thunar, foot, ~/bin scripts), and wvkbd."""
 
     def __init__(self, user: str, scale: float):
         super().__init__("session")
@@ -33,12 +33,19 @@ class Session(decman.Module):
             "ttf-dejavu",
             "otf-font-awesome",  # waybar icons
             "udiskie",  # automounts USB sticks (started from labwc/autostart)
+            "mixxx",
+            "qt6-wayland",  # Mixxx and QLC+ run natively on Wayland (no Xwayland installed)
             "jack2",  # waybar needs a `jack` provider; pipewire-jack would bring PipeWire
         }
 
     @aur.packages
     def aur_packages(self) -> set[str]:
-        return {"wlogout", "wvkbd", "wlrctl"}
+        return {
+            "wlogout",
+            "wvkbd",
+            "wlrctl",
+            "qlcplus4-bin",  # QLC+ 4 (official .deb); AUR `qlcplus` is QLC+ 5
+        }
 
     def files(self) -> dict[str, decman.File]:
         home = f"/home/{self.user}"
@@ -66,6 +73,8 @@ class Session(decman.Module):
             f"{home}/bin/sysupdate.sh": "bin/sysupdate.sh",
             f"{home}/bin/sync.sh": "bin/sync.sh",
             f"{home}/bin/online.sh": "bin/online.sh",
+            f"{home}/bin/start-mixxx": "bin/start-mixxx",
+            f"{home}/bin/start-qlc": "bin/start-qlc",
         }
         files = {t: decman.File(source_file=f"files/session/{s}") for t, s in system.items()}
         # sudo ignores sudoers.d files without these permissions

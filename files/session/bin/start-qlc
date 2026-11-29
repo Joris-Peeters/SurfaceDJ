@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# Waybar QLC+ button when QLC+ isn't running: pick a workspace from ~/qlc and open it
+# in operate mode. The lock is held while QLC+ runs (exec passes fd 9 on), so a second
+# tap during startup does nothing and sync.sh refuses to run.
+exec 9>"$XDG_RUNTIME_DIR/qlcplus.lock"
+flock -n 9 || exit 0
+
+shopt -s nullglob
+workspaces=("$HOME"/qlc/*.qxw) # sorted by name
+n=${#workspaces[@]}
+case $n in
+    0) exec qlcplus ;;
+    1) exec qlcplus -o "${workspaces[0]}" -p ;;
+esac
+
+# Picker: a wlogout menu with one button per workspace, in reading order (by row).
+# wlogout fills its grid column by column and needs a full grid, so buttons are
+# written per column and padded with blank ones. A button only writes its index:
+# file names never end up in a shell command.
+layout="$XDG_RUNTIME_DIR/qlc-picker.layout"
+choice="$XDG_RUNTIME_DIR/qlc-picker.choice"
+cols=$((n < 3 ? n : 3))
+rows=$(((n + cols - 1) / cols))
+
+# Button text only (the action uses the index): wlogout shows JSON escapes literally,
+# so swap the two characters that would need one
+label() {
+    local s=${1//\\//}
+    printf '%s' "${s//\"/\'}"
+}
+
+for ((c = 0; c < cols; c++)); do
+    for ((r = 0; r < rows; r++)); do
+        i=$((r * cols + c))
+        if ((i < n)); then
+            name=$(basename "${workspaces[i]}" .qxw)
+            printf '{"label": "workspace", "action": "echo %d > %s", "text": "%s"}\n' \
+                "$i" "$choice" "$(label "$name")"
+        else
+            printf '{"label": "blank", "action": "true", "text": ""}\n'
+        fi
+    done
+done >"$layout"
+
+rm -f "$choice"
+wlogout -l "$layout" -b "$cols" -L 180 -R 180 -T 120 -B 120
+[[ -s $choice ]] || exit 0 # tapped outside or on a blank tile
+exec qlcplus -o "${workspaces[$(<"$choice")]}" -p

@@ -3,13 +3,24 @@
     "layer": "top",
     "position": "top",
     "height": 44,
-    "modules-left": ["custom/keyboard"],
+    "modules-left": ["custom/keyboard", "custom/mixxx", "custom/qlc"],
     "modules-right": ["network", "bluetooth", "battery", "custom/menu", "custom/close"],
 
     "custom/keyboard": {
         "format": "",
         "tooltip": false,
         "on-click": "pkill -RTMIN wvkbd-mobintl"
+    },
+    // App buttons double as taskbar: focus the app if it runs, else start it
+    "custom/mixxx": {
+        "format": "Mixxx",
+        "tooltip": false,
+        "on-click": "wlrctl toplevel focus app_id:org.mixxx.Mixxx || ~/bin/start-mixxx"
+    },
+    "custom/qlc": {
+        "format": "QLC+",
+        "tooltip": false,
+        "on-click": "wlrctl toplevel focus app_id:org.qlcplus.qlcplus || ~/bin/start-qlc"
     },
     "network": {
         "format-wifi": " {essid}",
