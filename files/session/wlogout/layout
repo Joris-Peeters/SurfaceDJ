@@ -5,28 +5,28 @@
     "keybind": "f"
 }
 {
-    "label": "sync",
-    "action": "foot -e ~/bin/sync.sh",
-    "text": "Sync music",
-    "keybind": "m"
-}
-{
-    "label": "update",
-    "action": "foot -e ~/bin/sysupdate.sh",
-    "text": "Update",
-    "keybind": "u"
-}
-{
     "label": "terminal",
     "action": "foot",
     "text": "Terminal",
     "keybind": "t"
 }
 {
+    "label": "sync",
+    "action": "foot -e ~/bin/sync.sh",
+    "text": "Sync music",
+    "keybind": "m"
+}
+{
     "label": "reboot",
     "action": "systemctl reboot",
     "text": "Reboot",
     "keybind": "r"
+}
+{
+    "label": "update",
+    "action": "foot -e ~/bin/sysupdate.sh",
+    "text": "Update",
+    "keybind": "u"
 }
 {
     "label": "shutdown",

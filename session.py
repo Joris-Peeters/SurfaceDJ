@@ -50,8 +50,11 @@ class Session(decman.Module):
             f"{home}/.bash_profile": "bash_profile",
             f"{home}/.config/labwc/rc.xml": "labwc/rc.xml",
             f"{home}/.config/labwc/autostart": "labwc/autostart",
+            f"{home}/.config/foot/foot.ini": "foot/foot.ini",
             f"{home}/.config/waybar/config.jsonc": "waybar/config.jsonc",
             f"{home}/.config/waybar/style.css": "waybar/style.css",
+            # wlogout fills its grid column by column (no option for rows), so the
+            # layout lists the buttons per column: with -b 3, row 1 is entries 1, 3, 5
             f"{home}/.config/wlogout/layout": "wlogout/layout",
             f"{home}/.config/wlogout/style.css": "wlogout/style.css",
         }
