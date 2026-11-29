@@ -65,6 +65,11 @@ cd ~/SurfaceDJ && ./bootstrap.sh
 This installs decman and applies the repo: `linux-surface`, the UKI at
 `/boot/EFI/BOOT/BOOTX64.EFI`, all apps and config; `linux` is removed.
 
+- decman asks once whether to trust `source_surface.py`: answer yes to both questions
+- Check pacman's removal list: only `linux` and leftover dependencies should go
+- **If decman fails, don't reboot** (`linux` may already be gone): fix the
+  problem and run `sudo decman` again
+
 ## 5. Remove the stale boot entry
 
 The Efistub entry archinstall created now points at a deleted kernel. Remove it
