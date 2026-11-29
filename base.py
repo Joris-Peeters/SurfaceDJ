@@ -30,6 +30,7 @@ class Base(decman.Module):
             "zram-generator",
             # Tools
             "fastfetch",
+            "nano",
         }
 
     @aur.packages

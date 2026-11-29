@@ -27,6 +27,7 @@ class Session(decman.Module):
             "waybar",
             "foot",
             "thunar",
+            "mousepad",  # text editor for Thunar
             "wlr-randr",  # output scaling
             "polkit",  # reboot/shut down as a normal user
             "ttf-dejavu",
