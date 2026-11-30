@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Waybar app buttons: bring the app to the front, then its dialog (if any) on top,
+# so a dialog can't get lost behind another app. Start the app if it has no window.
+# Main windows are maximized and dialogs aren't (labwc rc.xml): that's how the two
+# are told apart.
+# Usage: focus-or-start <app_id> <start command>
+app_id=$1
+start=$2
+if wlrctl toplevel focus "app_id:$app_id" state:maximized; then
+    wlrctl toplevel focus "app_id:$app_id" state:-maximized || true
+else
+    exec "$start"
+fi

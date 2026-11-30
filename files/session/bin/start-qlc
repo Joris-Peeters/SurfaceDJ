@@ -6,43 +6,28 @@ exec 9>"$XDG_RUNTIME_DIR/qlcplus.lock"
 flock -n 9 || exit 0
 
 shopt -s nullglob
-workspaces=("$HOME"/qlc/*.qxw) # sorted by name
+workspaces=("$HOME"/qlc/*.qxw)
 n=${#workspaces[@]}
-case $n in
-    0) exec qlcplus ;;
-    1) exec qlcplus -o "${workspaces[0]}" -p ;;
-esac
+((n == 0)) && exec qlcplus
+((n == 1)) && exec qlcplus -o "${workspaces[0]}" -p
 
-# Picker: a wlogout menu with one button per workspace, in reading order (by row).
-# wlogout fills its grid column by column and needs a full grid, so buttons are
-# written per column and padded with blank ones. A button only writes its index:
-# file names never end up in a shell command.
-layout="$XDG_RUNTIME_DIR/qlc-picker.layout"
-choice="$XDG_RUNTIME_DIR/qlc-picker.choice"
-cols=$((n < 3 ? n : 3))
-rows=$(((n + cols - 1) / cols))
-
-# Button text only (the action uses the index): wlogout shows JSON escapes literally,
-# so swap the two characters that would need one
-label() {
-    local s=${1//\\//}
-    printf '%s' "${s//\"/\'}"
-}
-
-for ((c = 0; c < cols; c++)); do
-    for ((r = 0; r < rows; r++)); do
-        i=$((r * cols + c))
-        if ((i < n)); then
-            name=$(basename "${workspaces[i]}" .qxw)
-            printf '{"label": "workspace", "action": "echo %d > %s", "text": "%s"}\n' \
-                "$i" "$choice" "$(label "$name")"
-        else
-            printf '{"label": "blank", "action": "true", "text": ""}\n'
-        fi
-    done
+# Picker: a wlogout menu with one button per workspace, in a single column. A button
+# only writes its number, so file names never end up in a shell command. Names are
+# cut to 50 characters, without " and \ (wlogout shows JSON escapes literally).
+layout=$XDG_RUNTIME_DIR/qlc-picker.layout
+choice=$XDG_RUNTIME_DIR/qlc-picker.choice
+for i in "${!workspaces[@]}"; do
+    name=$(basename "${workspaces[i]}" .qxw)
+    name=${name//[\"\\]/}
+    printf '{"label": "workspace", "action": "echo %d > %s", "text": "%s"}\n' \
+        "$i" "$choice" "${name:0:50}"
 done >"$layout"
 
+# wlogout stretches the buttons over the screen minus its margins: 600 px wide and
+# 80 px per button on the Surface's 1368×912 (logical) screen
+margin=$(((912 - n * 80) / 2))
+((margin < 20)) && margin=20
+
 rm -f "$choice"
-wlogout -l "$layout" -b "$cols" -L 180 -R 180 -T 120 -B 120
-[[ -s $choice ]] || exit 0 # tapped outside or on a blank tile
-exec qlcplus -o "${workspaces[$(<"$choice")]}" -p
+wlogout -l "$layout" -C ~/.config/wlogout/picker.css -b 1 -L 384 -R 384 -T "$margin" -B "$margin"
+[[ -s $choice ]] && exec qlcplus -o "${workspaces[$(<"$choice")]}" -p

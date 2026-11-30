@@ -8,7 +8,7 @@ from decman.plugins import aur, pacman
 WLOGOUT_KEY = "F4FDB18A9937358364B276E9E25D679AF73C6D2F"
 
 
-WLOGOUT_ICONS = ["files", "sync", "update", "terminal", "reboot", "shutdown", "workspace"]
+WLOGOUT_ICONS = ["files", "sync", "update", "terminal", "reboot", "shutdown"]
 
 
 class Session(decman.Module):
@@ -64,6 +64,7 @@ class Session(decman.Module):
             # layout lists the buttons per column: with -b 3, row 1 is entries 1, 3, 5
             f"{home}/.config/wlogout/layout": "wlogout/layout",
             f"{home}/.config/wlogout/style.css": "wlogout/style.css",
+            f"{home}/.config/wlogout/picker.css": "wlogout/picker.css",  # start-qlc
         }
         user |= {
             f"{home}/.config/wlogout/icons/{i}.svg": f"wlogout/icons/{i}.svg"
@@ -75,6 +76,7 @@ class Session(decman.Module):
             f"{home}/bin/online.sh": "bin/online.sh",
             f"{home}/bin/start-mixxx": "bin/start-mixxx",
             f"{home}/bin/start-qlc": "bin/start-qlc",
+            f"{home}/bin/focus-or-start": "bin/focus-or-start",
         }
         files = {t: decman.File(source_file=f"files/session/{s}") for t, s in system.items()}
         # sudo ignores sudoers.d files without these permissions

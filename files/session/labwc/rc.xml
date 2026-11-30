@@ -1,9 +1,11 @@
 <?xml version="1.0"?>
 <labwc_config>
-  <!-- Every window maximized, without title bar -->
+  <!-- Main windows maximized, without title bar. Dialogs (windows with a parent or a
+       fixed size) keep their size and title bar, so they can be closed; the waybar
+       app buttons tell them apart from main windows by not being maximized -->
   <windowRules>
-    <windowRule identifier="*" serverDecoration="no"/>
-    <windowRule identifier="*">
+    <windowRule identifier="*" type="normal" serverDecoration="no"/>
+    <windowRule identifier="*" type="normal">
       <action name="Maximize"/>
     </windowRule>
   </windowRules>

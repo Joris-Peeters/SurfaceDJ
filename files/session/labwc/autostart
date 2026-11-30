@@ -5,4 +5,6 @@ done
 
 waybar &
 udiskie --no-tray --no-notify &  # automount USB sticks (Mixxx's rekordbox view needs them mounted)
-wvkbd-mobintl --hidden -L 300 &  # -L: height in landscape
+# -L: height in landscape; --non-exclusive: overlay instead of shrinking windows;
+# --alpha/--bg-alpha: semi-transparent keys and background (key labels stay opaque)
+wvkbd-mobintl --hidden -L 300 --non-exclusive --alpha 200 --bg-alpha 100 &

@@ -1,0 +1,32 @@
+/* QLC+ workspace picker (start-qlc): a column of text buttons */
+* {
+    background-image: none;
+    box-shadow: none;
+    outline-style: none;
+}
+
+window {
+    background-color: rgba(20, 20, 20, 0.9);
+}
+
+/* wlogout puts the text low in the button; the bottom padding centres it */
+button {
+    margin: 6px;
+    padding-bottom: 22px;
+    border: 2px solid #444;
+    border-radius: 12px;
+    background-color: #2a2a2a;
+    color: #e0e0e0;
+    font-family: "DejaVu Sans";
+    font-size: 18px;
+}
+
+/* Touch: no highlight for the initially focused button, only while pressed */
+button:focus,
+button:hover {
+    background-color: #2a2a2a;
+}
+
+button:active {
+    background-color: #444;
+}

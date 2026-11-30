@@ -11,16 +11,17 @@
         "tooltip": false,
         "on-click": "pkill -RTMIN wvkbd-mobintl"
     },
-    // App buttons double as taskbar: focus the app if it runs, else start it
+    // App buttons double as taskbar: bring the app (and its dialog) to the front,
+    // or start it
     "custom/mixxx": {
-        "format": "Mixxx",
+        "format": " Mixxx",
         "tooltip": false,
-        "on-click": "wlrctl toplevel focus app_id:org.mixxx.Mixxx || ~/bin/start-mixxx"
+        "on-click": "~/bin/focus-or-start org.mixxx.Mixxx ~/bin/start-mixxx"
     },
     "custom/qlc": {
-        "format": "QLC+",
+        "format": " QLC+",
         "tooltip": false,
-        "on-click": "wlrctl toplevel focus app_id:org.qlcplus.qlcplus || ~/bin/start-qlc"
+        "on-click": "~/bin/focus-or-start org.qlcplus.qlcplus ~/bin/start-qlc"
     },
     "network": {
         "format-wifi": " {essid}",

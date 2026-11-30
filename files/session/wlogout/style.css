@@ -40,15 +40,3 @@ button:active {
 #terminal { background-image: url("icons/terminal.svg"); }
 #reboot { background-image: url("icons/reboot.svg"); }
 #shutdown { background-image: url("icons/shutdown.svg"); }
-
-/* QLC+ workspace picker (start-qlc) */
-#workspace { background-image: url("icons/workspace.svg"); }
-
-/* Invisible tiles that fill up the picker's grid */
-#blank,
-#blank:focus,
-#blank:hover,
-#blank:active {
-    background-color: transparent;
-    border-color: transparent;
-}
