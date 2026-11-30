@@ -1,13 +1,16 @@
 #!/usr/bin/env bash
-# Waybar app buttons: bring the app to the front, then its dialog (if any) on top,
-# so a dialog can't get lost behind another app. Start the app if it has no window.
-# Main windows are maximized and dialogs aren't (labwc rc.xml): that's how the two
-# are told apart.
+# Waybar app buttons: bring all windows of the app to the front, oldest first, so the
+# newest one (e.g. a dialog without parent window, like Mixxx's library setup or a
+# QLC+ warning) ends up on top and can't get lost behind the main window.
+# Start the app if it has no window.
 # Usage: focus-or-start <app_id> <start command>
 app_id=$1
 start=$2
-if wlrctl toplevel focus "app_id:$app_id" state:maximized; then
-    wlrctl toplevel focus "app_id:$app_id" state:-maximized || true
-else
-    exec "$start"
-fi
+
+# "app_id: title" per window, oldest first (the order the compositor announces them)
+mapfile -t windows < <(wlrctl toplevel list "app_id:$app_id")
+((${#windows[@]})) || exec "$start"
+
+for window in "${windows[@]}"; do
+    wlrctl toplevel focus "app_id:$app_id" "title:${window#"$app_id: "}"
+done
