@@ -3,7 +3,8 @@
     "layer": "top",
     "position": "top",
     "height": 44,
-    "modules-left": ["custom/keyboard", "custom/mixxx", "custom/qlc"],
+    "modules-left": ["custom/keyboard", "custom/mixxx", "custom/qlc", "wlr/taskbar"],
+    "modules-center": ["clock"],
     "modules-right": ["network", "bluetooth", "battery", "custom/menu", "custom/close"],
 
     "custom/keyboard": {
@@ -22,6 +23,19 @@
         "format": " QLC+",
         "tooltip": false,
         "on-click": "~/bin/focus-or-start org.qlcplus.qlcplus ~/bin/start-qlc"
+    },
+    // Other open windows (Thunar, terminals, …): tap to bring to the front.
+    // Mixxx and QLC+ have their own buttons
+    "wlr/taskbar": {
+        "format": "{icon} {name}",
+        "icon-size": 24,
+        "tooltip": false,
+        "on-click": "activate",
+        "ignore-list": ["org.mixxx.Mixxx", "org.qlcplus.qlcplus"]
+    },
+    "clock": {
+        "format": "{:%H:%M}",
+        "tooltip": false
     },
     "network": {
         "format-wifi": " {essid}",

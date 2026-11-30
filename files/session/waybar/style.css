@@ -22,6 +22,22 @@ window#waybar {
     padding: 0 18px;
 }
 
+/* Taskbar entries: flat, the focused window highlighted */
+#taskbar button {
+    padding: 0 18px;
+    background: none;
+    box-shadow: none;
+    color: #e0e0e0;
+}
+
+#taskbar button.active {
+    background-color: #333;
+}
+
+#clock {
+    font-weight: bold;
+}
+
 #custom-menu {
     margin-left: 12px;
     border-left: 1px solid #444;
