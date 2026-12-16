@@ -93,6 +93,12 @@ class Session(decman.Module):
         }
         return files
 
+    def symlinks(self) -> dict[str, str]:
+        # qlcplus4-bin moves the .deb's plugins to /usr/lib, but QLC+ has Debian's path
+        # built in: without this link the Inputs/Outputs tab is empty
+        plugins = "qt6/plugins/qlcplus"
+        return {f"/usr/lib/x86_64-linux-gnu/{plugins}": f"/usr/lib/{plugins}"}
+
     def file_variables(self) -> dict[str, str]:
         return {
             "%user%": self.user,
